@@ -1,6 +1,5 @@
 const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
-const { open } = require('sqlite');
-const sqlite3 = require('sqlite3');
+const { openDb } = require('../db');
 const path = require('path');
 
 // Helper function to determine the color of a number on a roulette wheel
@@ -51,11 +50,7 @@ module.exports = {
 
         let db;
         try {
-            db = await open({
-                filename: path.join(__dirname, '../balances.db'),
-                driver: sqlite3.Database
-            });
-            await db.run('PRAGMA busy_timeout = 5000'); // wait for a competing writer instead of failing with SQLITE_BUSY (balances.db is a single-file mount, so no WAL)
+            db = await openDb();
 
             // Get user from the NEW 'users' table
             let user = await db.get('SELECT * FROM users WHERE user_id = ?', [userId]);

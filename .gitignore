@@ -16,3 +16,6 @@ yarn-debug.log*
 # OS-specific files to ignore
 .DS_Store
 Thumbs.db
+
+# Runtime log
+log.txt
