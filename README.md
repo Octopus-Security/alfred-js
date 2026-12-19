@@ -1,7 +1,7 @@
 # alfred-js
-Alfred rewritten in JS with the help of google gemini
+Alfred rewritten in JS by AI
 
-I used google gemini to convert the python bot to node js and to help integrate /commands
+I used AI to convert the python bot to node js and to help integrate /commands
 
 To use it make a .env file in the root directory
 
