@@ -2,7 +2,6 @@ const { SlashCommandBuilder } = require('discord.js');
 const path = require('path');
 const fs = require('fs');
 const rocks = require('./resources/rocks.json');
-const { isOwner } = require('../owner-only');
 
 module.exports = {
     data: new SlashCommandBuilder()
@@ -25,9 +24,6 @@ module.exports = {
                 .setName('list')
                 .setDescription('Lists the available rocks.')),
     async execute(interaction) {
-        if (!isOwner(interaction)) {
-            return interaction.reply({ content: 'This command is not available right now.', ephemeral: true });
-        }
         const turquoiseColor = 0x40E0D0; // Turquoise hex code
 
         try {
