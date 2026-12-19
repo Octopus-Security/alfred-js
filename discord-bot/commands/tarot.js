@@ -2,6 +2,7 @@ const { SlashCommandBuilder } = require('discord.js');
 const tarotCards = require('./resources/cards.json');
 const path = require('path');
 const fs = require('fs');
+const { isOwner, FREE_DECK } = require('../owner-only');
 
 module.exports = {
     data: new SlashCommandBuilder()
@@ -16,14 +17,17 @@ module.exports = {
         )
         .addIntegerOption(option =>
             option.setName('deck')
-                .setDescription('The tarot deck to use (1, 2, or 3).')
+                .setDescription('The tarot deck to use. Decks 1 and 2 are for the bot owner only.')
                 .setRequired(false)
                 .setMinValue(1)
                 .setMaxValue(3)
         ),
     async execute(interaction) {
         const numCards = interaction.options.getInteger('count');
-        const deckChoice = interaction.options.getInteger('deck') || 1;
+        const deckChoice = interaction.options.getInteger('deck') || FREE_DECK;
+        if (deckChoice !== FREE_DECK && !isOwner(interaction)) {
+            return interaction.reply({ content: `Only deck ${FREE_DECK} is available.`, ephemeral: true });
+        }
 
         const drawnCards = [];
         const cardKeys = Object.keys(tarotCards);

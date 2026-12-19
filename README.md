@@ -69,4 +69,5 @@ is enabled now).
 people's balances.
 
 **Data for `/tarot` or `/rock`.** Edit the JSON in `discord-bot/commands/resources/` and put the image in
-`discord-bot/commands/images/<set>/`; the file name in the JSON must match.
+`discord-bot/commands/images/<set>/`; the file name in the JSON must match. Only add pictures we drew or have a
+licence for. Anything else goes behind `isOwner` in `discord-bot/owner-only.js` (proof: `test/owner-only.test.js`).

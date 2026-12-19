@@ -1,6 +1,7 @@
 const { SlashCommandBuilder } = require('discord.js');
 const path = require('path');
 const fs = require('fs');
+const { isOwner } = require('../owner-only');
 
 module.exports = {
     data: new SlashCommandBuilder()
@@ -22,6 +23,11 @@ module.exports = {
 
         for (let i = 0; i < numFlips; i++) {
             results.push(Math.random() < 0.5 ? 'heads' : 'tails');
+        }
+
+        // The coin pictures are Pokemon artwork: owner only. Everyone else gets the result in words.
+        if (!isOwner(interaction)) {
+            return interaction.reply({ embeds: [{ title: 'Coin Flip', description: results.map(r => (r === 'heads' ? 'Heads' : 'Tails')).join('\n'), color: 0xC000FF }] });
         }
 
         let hasReplied = false; // Flag for reply/followUp
