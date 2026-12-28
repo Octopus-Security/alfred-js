@@ -19,6 +19,36 @@ Required variables are listed above; the code also reads `CAT_API_KEY` (the `/ca
 (the Discord user id allowed to run the admin commands `/status`, `/leaveserver` and `/deploycommands`). The bot
 has no HTTP surface: it dials out to Discord and listens on nothing.
 
+## Using it
+
+Alfred is used inside Discord, in a server it has joined. Every command starts with a slash.
+
+1. **See what it can do.**
+    1. In a channel, type **/help**.
+    2. Press Enter. It lists every command with a line about each.
+
+2. **Get chips and play blackjack.**
+    1. Type **/freechips** and press Enter. You get 1000 play chips once a day.
+    2. Type **/blackjack play**, fill in **bet**, and press Enter.
+    3. Type **/blackjack hit** for another card, or **/blackjack stand** to stop.
+
+3. **Spin the roulette wheel.**
+    1. Type **/roulette**.
+    2. Fill in **bet**, then pick a **color** or type a **number** from 0 to 36.
+    3. Press Enter.
+
+4. **Buy pretend stocks or coins.**
+    1. Type **/exchange-chips**, pick **Exchange Chips TO USD** under **direction**, fill in **amount**, and press Enter. One chip is one play dollar.
+    2. Type **/price** with a ticker to see what it costs now.
+    3. Type **/buy** with the ticker and the amount, and press Enter.
+    4. Type **/portfolio** to see everything you hold.
+
+5. **Have some fun.**
+    1. Try **/8ball**, **/coin**, **/tarot**, **/rock**, **/cat**, **/pokedex** or **/time**.
+    2. For quick tools, try **/convertbase**, **/hash** or **/geoip**.
+
+The money is play money only. Nothing here buys anything real.
+
 ## Run it
 
 ```sh
